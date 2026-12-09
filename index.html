@@ -12,14 +12,11 @@
 
   <style>
     :root {
-      --bg-dark: #03070c;
-      --glass-bg: rgba(6, 15, 24, 0.45);
-      --glass-border: rgba(45, 212, 191, 0.18);
-      --glass-shine: rgba(255, 255, 255, 0.15);
+      --bg-dark: #02060c;
+      --glass-border: rgba(45, 212, 191, 0.2);
       --text-main: #f5f7fa;
       --text-sub: #94a3b8;
       --accent-teal: #2dd4bf;
-      --accent-blue: #38bdf8;
       --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
       --mouse-x: 50%;
       --mouse-y: 50%;
@@ -45,81 +42,24 @@
       position: relative;
     }
 
-    /* Animated Ribbed Glass & Aurora Backdrop (Matching Netlify Drop Aesthetic) */
-    .aurora-backdrop {
+    /* Full-Screen Interactive WebGL Water & Fluted Glass Canvas */
+    #liquid-canvas {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       z-index: -2;
-      overflow: hidden;
-      background: #02050a;
-    }
-
-    .aurora-ribbon {
-      position: absolute;
-      width: 140%;
-      height: 140%;
-      top: -20%;
-      left: -20%;
-      background: 
-        radial-gradient(ellipse at 25% 40%, rgba(20, 184, 166, 0.55) 0%, transparent 45%),
-        radial-gradient(ellipse at 70% 60%, rgba(14, 165, 233, 0.45) 0%, transparent 50%),
-        radial-gradient(ellipse at 45% 80%, rgba(6, 78, 59, 0.65) 0%, transparent 55%),
-        radial-gradient(ellipse at 80% 20%, rgba(56, 189, 248, 0.35) 0%, transparent 45%);
-      filter: blur(55px);
-      animation: auroraDrift 14s ease-in-out infinite alternate;
-      transform-origin: center;
-    }
-
-    .aurora-ribbon-2 {
-      position: absolute;
-      width: 130%;
-      height: 130%;
-      top: -15%;
-      left: -15%;
-      background: 
-        radial-gradient(circle at 60% 35%, rgba(45, 212, 191, 0.4) 0%, transparent 40%),
-        radial-gradient(circle at 30% 70%, rgba(2, 132, 199, 0.45) 0%, transparent 45%);
-      filter: blur(65px);
-      mix-blend-mode: screen;
-      animation: auroraDriftReverse 18s ease-in-out infinite alternate;
-    }
-
-    /* Vertical Fluted / Ribbed Glass Overlay */
-    .ribbed-glass-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
       pointer-events: none;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.03) 0px,
-        rgba(255, 255, 255, 0.08) 8px,
-        rgba(0, 0, 0, 0.45) 18px,
-        rgba(0, 0, 0, 0.65) 28px,
-        rgba(255, 255, 255, 0.02) 36px
-      );
-      backdrop-filter: blur(18px) contrast(125%);
-      -webkit-backdrop-filter: blur(18px) contrast(125%);
+      display: block;
     }
 
-    /* Subtle Vignette */
+    /* Subtle edge vignette to frame the center vessel */
     .vignette-overlay {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(circle at center, transparent 35%, rgba(2, 5, 10, 0.85) 100%);
-    }
-
-    @keyframes auroraDrift {
-      0% { transform: translate(-4%, -3%) rotate(-4deg) scale(1); }
-      50% { transform: translate(3%, 4%) rotate(2deg) scale(1.08); }
-      100% { transform: translate(-2%, 5%) rotate(5deg) scale(1.03); }
-    }
-
-    @keyframes auroraDriftReverse {
-      0% { transform: translate(4%, 3%) rotate(3deg) scale(1.05); }
-      100% { transform: translate(-5%, -4%) rotate(-4deg) scale(0.96); }
+      background: radial-gradient(circle at center, transparent 35%, rgba(2, 6, 12, 0.72) 100%);
     }
 
     /* The Master Glass Vessel */
@@ -128,16 +68,16 @@
       z-index: 10;
       width: 100%;
       max-width: 1200px;
-      background: linear-gradient(135deg, rgba(10, 22, 34, 0.55), rgba(4, 10, 18, 0.65));
-      backdrop-filter: blur(36px) saturate(180%);
-      -webkit-backdrop-filter: blur(36px) saturate(180%);
+      background: linear-gradient(135deg, rgba(8, 18, 28, 0.42), rgba(3, 9, 16, 0.52));
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
       border-radius: 2.5rem;
       border: 1px solid var(--glass-border);
       padding: 3.5rem;
       box-shadow: 
-        0 40px 100px rgba(0, 0, 0, 0.75),
+        0 40px 100px rgba(0, 0, 0, 0.65),
         inset 0 1px 1px rgba(255, 255, 255, 0.18),
-        inset 0 0 40px rgba(45, 212, 191, 0.04);
+        inset 0 0 40px rgba(45, 212, 191, 0.05);
       transition: transform 0.5s var(--apple-ease), box-shadow 0.5s var(--apple-ease);
       transform-style: preserve-3d;
       will-change: transform;
@@ -149,7 +89,7 @@
       position: absolute;
       inset: 0;
       border-radius: 2.5rem;
-      background: radial-gradient(750px circle at var(--mouse-x) var(--mouse-y), rgba(45, 212, 191, 0.11), transparent 45%);
+      background: radial-gradient(700px circle at var(--mouse-x) var(--mouse-y), rgba(45, 212, 191, 0.12), transparent 45%);
       z-index: 1;
       pointer-events: none;
     }
@@ -197,7 +137,7 @@
 
     .nav-links a:hover {
       color: var(--text-main);
-      background: rgba(45, 212, 191, 0.12);
+      background: rgba(45, 212, 191, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
@@ -237,7 +177,7 @@
       align-items: center;
       gap: 0.6rem;
       background: rgba(45, 212, 191, 0.08);
-      border: 1px solid rgba(45, 212, 191, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.24);
       border-radius: 2rem;
       padding: 0.5rem 1.5rem;
       font-weight: 500;
@@ -281,25 +221,25 @@
 
     .btn-primary {
       background: #ffffff;
-      color: #03070c;
+      color: #02060c;
     }
 
     .btn-primary:hover {
       background: #e2f8f5;
       transform: translateY(-2px);
-      box-shadow: 0 15px 30px rgba(45, 212, 191, 0.22);
+      box-shadow: 0 15px 30px rgba(45, 212, 191, 0.25);
     }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text-main);
       backdrop-filter: blur(10px);
     }
 
     .btn-secondary:hover {
-      background: rgba(45, 212, 191, 0.12);
-      border-color: rgba(45, 212, 191, 0.35);
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.38);
       transform: translateY(-2px);
     }
 
@@ -332,7 +272,7 @@
 
     .project-card {
       background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 1.8rem;
       padding: 2.2rem 2rem;
       transition: all 0.5s var(--apple-ease);
@@ -346,18 +286,18 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.08) 0%, transparent 55%);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.09) 0%, transparent 55%);
       opacity: 0;
       transition: opacity 0.5s var(--apple-ease);
     }
 
     .project-card:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(45, 212, 191, 0.3);
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(45, 212, 191, 0.35);
       transform: translateY(-6px) scale(1.01);
       box-shadow: 
         0 20px 40px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .project-card:hover::before {
@@ -386,8 +326,8 @@
 
     /* Education Segment */
     .edu-box {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 1.5rem;
       padding: 1.5rem 2rem;
       position: relative;
@@ -438,8 +378,8 @@
     }
 
     .skill-tag {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 2rem;
       padding: 0.6rem 1.5rem;
       font-size: 0.9rem;
@@ -449,8 +389,8 @@
     }
 
     .skill-tag:hover {
-      background: rgba(45, 212, 191, 0.14);
-      border-color: rgba(45, 212, 191, 0.35);
+      background: rgba(45, 212, 191, 0.15);
+      border-color: rgba(45, 212, 191, 0.38);
       color: #fff;
     }
 
@@ -511,12 +451,7 @@
 </head>
 <body>
 
-  <!-- Animated Teal/Blue Aurora + Vertical Fluted Glass Backdrop -->
-  <div class="aurora-backdrop">
-    <div class="aurora-ribbon"></div>
-    <div class="aurora-ribbon-2"></div>
-  </div>
-  <div class="ribbed-glass-overlay"></div>
+  <canvas id="liquid-canvas"></canvas>
   <div class="vignette-overlay"></div>
 
   <div class="glass-master">
@@ -610,16 +545,311 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const glassFrame = document.querySelector('.glass-master');
-      if (!glassFrame) return;
+      const canvas = document.getElementById('liquid-canvas');
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
 
-      window.addEventListener('mousemove', (e) => {
-        const frameRect = glassFrame.getBoundingClientRect();
-        const localX = e.clientX - frameRect.left;
-        const localY = e.clientY - frameRect.top;
+      // Mouse state (normalized 0..1 for WebGL, bottom-left origin)
+      const mouse = {
+        x: 0.5,
+        y: 0.5,
+        prevX: 0.5,
+        prevY: 0.5,
+        speed: 0,
+        active: 0
+      };
 
-        glassFrame.style.setProperty('--mouse-x', `${localX}px`);
-        glassFrame.style.setProperty('--mouse-y', `${localY}px`);
-      });
+      function updatePointer(clientX, clientY) {
+        if (glassFrame) {
+          const rect = glassFrame.getBoundingClientRect();
+          glassFrame.style.setProperty('--mouse-x', `${clientX - rect.left}px`);
+          glassFrame.style.setProperty('--mouse-y', `${clientY - rect.top}px`);
+        }
+
+        const nx = clientX / window.innerWidth;
+        const ny = 1.0 - (clientY / window.innerHeight);
+
+        if (mouse.active === 0) {
+          mouse.prevX = nx;
+          mouse.prevY = ny;
+        } else {
+          mouse.prevX = mouse.x;
+          mouse.prevY = mouse.y;
+        }
+
+        const dx = nx - mouse.prevX;
+        const dy = ny - mouse.prevY;
+        mouse.speed = Math.min(Math.hypot(dx, dy) * 35.0, 1.0);
+        mouse.x = nx;
+        mouse.y = ny;
+        mouse.active = 1.0;
+      }
+
+      window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      if (!gl) return;
+
+      // Fullscreen Quad Vertex Shader
+      const vsSource = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      // Water Ripple + Viscous Liquid Trail Simulation Shader (Ping-Pong FBO)
+      const simFsSource = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform sampler2D uState;
+        uniform vec2 uTexel;
+        uniform vec2 uMouse;
+        uniform vec2 uPrevMouse;
+        uniform float uSpeed;
+        uniform float uAspect;
+
+        // Distance from point p to line segment a-b (aspect-corrected)
+        float segDist(vec2 p, vec2 a, vec2 b) {
+          vec2 pa = (p - a) * vec2(uAspect, 1.0);
+          vec2 ba = (b - a) * vec2(uAspect, 1.0);
+          float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
+          return length(pa - ba * h);
+        }
+
+        void main() {
+          vec4 cur = texture2D(uState, vUv);
+          float h = cur.r * 2.0 - 1.0;
+          float v = cur.g * 2.0 - 1.0;
+          float dye = cur.b;
+
+          // Neighbor wave propagation
+          float n1 = texture2D(uState, vUv + vec2(uTexel.x, 0.0)).r * 2.0 - 1.0;
+          float n2 = texture2D(uState, vUv - vec2(uTexel.x, 0.0)).r * 2.0 - 1.0;
+          float n3 = texture2D(uState, vUv + vec2(0.0, uTexel.y)).r * 2.0 - 1.0;
+          float n4 = texture2D(uState, vUv - vec2(0.0, uTexel.y)).r * 2.0 - 1.0;
+
+          float avg = (n1 + n2 + n3 + n4) * 0.25;
+          v += (avg - h) * 0.24;
+          v *= 0.968;
+          h += v;
+          h *= 0.992;
+
+          // Diffuse luminous water trail
+          float d1 = texture2D(uState, vUv + vec2(uTexel.x * 1.5, 0.0)).b;
+          float d2 = texture2D(uState, vUv - vec2(uTexel.x * 1.5, 0.0)).b;
+          float d3 = texture2D(uState, vUv + vec2(0.0, uTexel.y * 1.5)).b;
+          float d4 = texture2D(uState, vUv - vec2(0.0, uTexel.y * 1.5)).b;
+          dye = mix(dye, (d1 + d2 + d3 + d4) * 0.25, 0.25) * 0.985;
+
+          // Cursor water wake injection
+          if (uSpeed > 0.001) {
+            float d = segDist(vUv, uPrevMouse, uMouse);
+            float rippleDrop = exp(-d * d * 750.0) * uSpeed * 0.55;
+            float wakeGlow = exp(-d * d * 180.0) * uSpeed * 0.45;
+            v -= rippleDrop;
+            dye = clamp(dye + wakeGlow, 0.0, 1.0);
+          }
+
+          gl_FragColor = vec4(
+            clamp(h * 0.5 + 0.5, 0.0, 1.0),
+            clamp(v * 0.5 + 0.5, 0.0, 1.0),
+            dye,
+            1.0
+          );
+        }
+      `;
+
+      // Render Shader: Refracts Animated Aurora Through Water Ripples + Fluted Ribbed Glass
+      const renderFsSource = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform sampler2D uState;
+        uniform vec2 uTexel;
+        uniform float uTime;
+        uniform float uAspect;
+
+        void main() {
+          // Compute water surface slope (normal) from wave heightfield + wake
+          float hL = texture2D(uState, vUv - vec2(uTexel.x, 0.0)).r;
+          float hR = texture2D(uState, vUv + vec2(uTexel.x, 0.0)).r;
+          float hD = texture2D(uState, vUv - vec2(0.0, uTexel.y)).r;
+          float hU = texture2D(uState, vUv + vec2(0.0, uTexel.y)).r;
+          float dye = texture2D(uState, vUv).b;
+
+          vec2 waterNormal = vec2(hL - hR, hD - hU) * 3.8;
+
+          // Vertical fluted / ribbed glass refraction (matching Netlify Drop aesthetic)
+          float ribFreq = 58.0 * uAspect;
+          float ribWave = sin(vUv.x * ribFreq);
+          float ribNormal = cos(vUv.x * ribFreq);
+
+          // Combined UV distortion from cursor water waves + fluted glass
+          vec2 uv = vUv;
+          uv.x += ribWave * 0.011 + waterNormal.x * 0.095;
+          uv.y += waterNormal.y * 0.095 + sin(vUv.x * ribFreq * 0.5 + uTime * 0.4) * 0.002;
+
+          // Flowing Teal / Cyan / Deep Ocean Aurora Waves
+          float t = uTime * 0.28;
+          vec2 p = (uv - 0.5) * vec2(uAspect, 1.0);
+
+          float wave1 = sin(p.x * 2.4 + t + sin(p.y * 2.1 - t * 0.8));
+          float wave2 = cos(p.y * 2.6 - t * 0.9 + cos(p.x * 1.9 + t * 0.6));
+          float band1 = smoothstep(-0.35, 0.85, wave1 * 0.55 + wave2 * 0.45);
+          float band2 = smoothstep(0.05, 0.95, sin((p.x - p.y) * 2.2 + t * 1.1));
+
+          vec3 colObsidian = vec3(0.008, 0.022, 0.042);
+          vec3 colDeepBlue = vec3(0.015, 0.16, 0.30);
+          vec3 colTeal     = vec3(0.05, 0.52, 0.48);
+          vec3 colCyanGlow = vec3(0.18, 0.85, 0.78);
+
+          vec3 color = mix(colObsidian, colDeepBlue, band1 * 0.85);
+          color = mix(color, colTeal, band2 * 0.68);
+
+          // Cursor water wake illuminates the fluid underneath
+          float liquidHighlight = smoothstep(0.02, 0.85, dye + length(waterNormal) * 1.6);
+          color += colCyanGlow * liquidHighlight * 0.42;
+
+          // Specular caustic glint on water ripples & fluted glass ridges
+          float rippleSpec = pow(max(0.0, dot(normalize(vec3(waterNormal * 4.0 + vec2(ribNormal * 0.25, 0.0), 1.0)), normalize(vec3(0.3, 0.5, 1.0)))), 14.0);
+          color += vec3(0.45, 0.95, 0.92) * rippleSpec * (0.14 + liquidHighlight * 0.45);
+
+          // Subtle vertical ribbed glass shading
+          color *= 0.82 + 0.24 * (0.5 + 0.5 * ribNormal);
+
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `;
+
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      function createProgram(vs, fs) {
+        const p = gl.createProgram();
+        gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+        gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(p);
+        return p;
+      }
+
+      const simProg = createProgram(vsSource, simFsSource);
+      const renderProg = createProgram(vsSource, renderFsSource);
+
+      const quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      function createFBO(w, h) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+        // Initialize neutral height (128) and velocity (128), zero dye (0)
+        const initData = new Uint8Array(w * h * 4);
+        for (let i = 0; i < w * h * 4; i += 4) {
+          initData[i] = 128;
+          initData[i + 1] = 128;
+          initData[i + 2] = 0;
+          initData[i + 3] = 255;
+        }
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, initData);
+
+        const fb = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        return { tex, fb, w, h };
+      }
+
+      let simW = 384;
+      let simH = 216;
+      let fboA = createFBO(simW, simH);
+      let fboB = createFBO(simW, simH);
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+        simW = Math.max(256, Math.min(512, Math.floor(360 * Math.max(aspect, 1))));
+        simH = Math.max(256, Math.min(512, Math.floor(simW / aspect)));
+        fboA = createFBO(simW, simH);
+        fboB = createFBO(simW, simH);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      const startTime = performance.now();
+
+      function animate(now) {
+        const elapsed = (now - startTime) * 0.001;
+        const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+
+        // 1. Step Water Ripple & Wake Simulation
+        gl.useProgram(simProg);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboB.fb);
+        gl.viewport(0, 0, simW, simH);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        const simPos = gl.getAttribLocation(simProg, 'aPos');
+        gl.enableVertexAttribArray(simPos);
+        gl.vertexAttribPointer(simPos, 2, gl.FLOAT, false, 0, 0);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, fboA.tex);
+        gl.uniform1i(gl.getUniformLocation(simProg, 'uState'), 0);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uTexel'), 1.0 / simW, 1.0 / simH);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uMouse'), mouse.x, mouse.y);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uPrevMouse'), mouse.prevX, mouse.prevY);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uSpeed'), mouse.speed);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uAspect'), aspect);
+
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        // Decay cursor impulse after injecting into the fluid
+        mouse.speed *= 0.65;
+        mouse.prevX = mouse.x;
+        mouse.prevY = mouse.y;
+
+        // Swap ping-pong buffers
+        const temp = fboA;
+        fboA = fboB;
+        fboB = temp;
+
+        // 2. Render Fluted Glass + Refracted Fluid to Screen
+        gl.useProgram(renderProg);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+
+        const renPos = gl.getAttribLocation(renderProg, 'aPos');
+        gl.enableVertexAttribArray(renPos);
+        gl.vertexAttribPointer(renPos, 2, gl.FLOAT, false, 0, 0);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, fboA.tex);
+        gl.uniform1i(gl.getUniformLocation(renderProg, 'uState'), 0);
+        gl.uniform2f(gl.getUniformLocation(renderProg, 'uTexel'), 1.0 / simW, 1.0 / simH);
+        gl.uniform1f(gl.getUniformLocation(renderProg, 'uTime'), elapsed);
+        gl.uniform1f(gl.getUniformLocation(renderProg, 'uAspect'), aspect);
+
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
     });
   </script>
 </body>
