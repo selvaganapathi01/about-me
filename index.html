@@ -110,7 +110,9 @@
       letter-spacing: -1px;
       background: linear-gradient(to right, #ffffff, #5eead4);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
+      color: #ffffff;
     }
 
     .nav-links {
@@ -120,6 +122,8 @@
       padding: 0.4rem;
       border-radius: 2rem;
       border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .nav-links a {
@@ -161,15 +165,28 @@
       margin-bottom: 1rem;
     }
 
+    /* High-contrast crisp white/teal name with fallback so it never renders dark on mobile WebKit/Android */
     .name {
-      font-size: 4.5rem;
+      font-size: clamp(2.25rem, 8vw, 4.5rem);
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      background: linear-gradient(to bottom, #ffffff 45%, #cbd5e1 100%);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ffffff 35%, #a7f3d0 100%);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 24px rgba(45, 212, 191, 0.22);
       margin-bottom: 1.5rem;
+      overflow-wrap: break-word;
+    }
+
+    @supports not (-webkit-background-clip: text) {
+      .name {
+        color: #ffffff;
+        background: none;
+        -webkit-text-fill-color: initial;
+      }
     }
 
     .title-badge {
@@ -184,10 +201,12 @@
       font-size: 1rem;
       color: #e2e8f0;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
     }
 
     .title-badge i {
       color: var(--accent-teal);
+      flex-shrink: 0;
     }
 
     .bio {
@@ -212,8 +231,9 @@
       font-size: 0.95rem;
       text-decoration: none;
       transition: all 0.4s var(--apple-ease);
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.6rem;
       position: relative;
       overflow: hidden;
@@ -245,7 +265,7 @@
 
     /* Section Titles */
     .section-title {
-      font-size: 1.75rem;
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
       font-weight: 700;
       margin-bottom: 2rem;
       letter-spacing: -0.5px;
@@ -258,12 +278,13 @@
 
     .section-title i {
       color: var(--accent-teal);
+      flex-shrink: 0;
     }
 
     /* Grid & Project Glass Cards */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem;
       margin-bottom: 5rem;
       position: relative;
@@ -312,10 +333,11 @@
     }
 
     .project-card h3 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 600;
       margin-bottom: 0.8rem;
       letter-spacing: -0.3px;
+      color: var(--text-main);
     }
 
     .project-card p {
@@ -338,6 +360,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 1rem;
       padding: 1rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
@@ -365,6 +388,7 @@
       border-radius: 1rem;
       font-size: 0.85rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     /* Dynamic Pills Capsule */
@@ -409,10 +433,15 @@
       z-index: 5;
     }
 
-    /* Ultra Responsive Adaptations */
+    /* Tablet & Mobile Responsive Adaptations */
     @media (max-width: 968px) {
       .hero-section {
         text-align: center;
+        margin-bottom: 3.5rem;
+      }
+      .title-badge {
+        margin-left: auto;
+        margin-right: auto;
       }
       .bio {
         margin-left: auto;
@@ -421,30 +450,94 @@
       .cta-group {
         justify-content: center;
       }
-      .name {
-        font-size: 3.5rem;
-      }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 640px) {
       body {
-        padding: 1rem 0.75rem;
+        padding: 1rem 0.85rem;
+        padding-top: max(1rem, env(safe-area-inset-top));
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
       }
       .glass-master {
-        padding: 2rem 1.5rem;
-        border-radius: 1.75rem;
+        padding: 1.75rem 1.25rem;
+        border-radius: 1.6rem;
+        backdrop-filter: blur(16px) saturate(150%);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
       }
       .nav-glass {
         flex-direction: column;
-        gap: 1.5rem;
-        margin-bottom: 3rem;
+        gap: 1.15rem;
+        margin-bottom: 2.5rem;
+      }
+      .nav-links {
+        width: 100%;
+        gap: 0.35rem;
+        padding: 0.35rem;
+      }
+      .nav-links a {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.82rem;
+      }
+      .greeting {
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
       }
       .name {
-        font-size: 2.75rem;
+        font-size: 2.35rem;
+        letter-spacing: -0.025em;
+        margin-bottom: 1.1rem;
+      }
+      .title-badge {
+        font-size: 0.88rem;
+        padding: 0.45rem 1.1rem;
+        text-align: left;
+      }
+      .bio {
+        font-size: 1rem;
+        margin: 1.4rem 0 1.75rem;
+      }
+      .cta-group {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem;
+      }
+      .btn {
+        width: 100%;
+        padding: 0.85rem 1.5rem;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 3.25rem;
+      }
+      .project-card {
+        padding: 1.5rem 1.35rem;
+        border-radius: 1.35rem;
+      }
+      .edu-box {
+        padding: 1.15rem 1.25rem;
+        border-radius: 1.25rem;
       }
       .edu-row {
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.65rem;
+      }
+      .skills-container {
+        gap: 0.55rem;
+        margin-bottom: 3rem;
+      }
+      .skill-tag {
+        padding: 0.5rem 1.05rem;
+        font-size: 0.82rem;
+      }
+      .footer-glass {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+        padding-top: 1.5rem;
       }
     }
   </style>
@@ -460,8 +553,8 @@
       <div class="logo">selva.</div>
       <div class="nav-links">
         <a href="mailto:selvasubramanian293@gmail.com"><i class="fas fa-envelope"></i> Contact</a>
-        <a href="https://github.com/selvaganapathi01" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/selvaganapathi01" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        <a href="https://github.com/selvaganapathi01" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/selvaganapathi01" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
       </div>
     </nav>
 
@@ -548,7 +641,6 @@
       const canvas = document.getElementById('liquid-canvas');
       const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
 
-      // Mouse state (normalized 0..1 for WebGL, bottom-left origin)
       const mouse = {
         x: 0.5,
         y: 0.5,
@@ -565,8 +657,8 @@
           glassFrame.style.setProperty('--mouse-y', `${clientY - rect.top}px`);
         }
 
-        const nx = clientX / window.innerWidth;
-        const ny = 1.0 - (clientY / window.innerHeight);
+        const nx = clientX / Math.max(window.innerWidth, 1);
+        const ny = 1.0 - (clientY / Math.max(window.innerHeight, 1));
 
         if (mouse.active === 0) {
           mouse.prevX = nx;
@@ -585,6 +677,11 @@
       }
 
       window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
       window.addEventListener('touchmove', (e) => {
         if (e.touches.length > 0) {
           updatePointer(e.touches[0].clientX, e.touches[0].clientY);
@@ -593,7 +690,6 @@
 
       if (!gl) return;
 
-      // Fullscreen Quad Vertex Shader
       const vsSource = `
         attribute vec2 aPos;
         varying vec2 vUv;
@@ -603,7 +699,6 @@
         }
       `;
 
-      // Water Ripple + Viscous Liquid Trail Simulation Shader (Ping-Pong FBO)
       const simFsSource = `
         precision highp float;
         varying vec2 vUv;
@@ -614,7 +709,6 @@
         uniform float uSpeed;
         uniform float uAspect;
 
-        // Distance from point p to line segment a-b (aspect-corrected)
         float segDist(vec2 p, vec2 a, vec2 b) {
           vec2 pa = (p - a) * vec2(uAspect, 1.0);
           vec2 ba = (b - a) * vec2(uAspect, 1.0);
@@ -628,7 +722,6 @@
           float v = cur.g * 2.0 - 1.0;
           float dye = cur.b;
 
-          // Neighbor wave propagation
           float n1 = texture2D(uState, vUv + vec2(uTexel.x, 0.0)).r * 2.0 - 1.0;
           float n2 = texture2D(uState, vUv - vec2(uTexel.x, 0.0)).r * 2.0 - 1.0;
           float n3 = texture2D(uState, vUv + vec2(0.0, uTexel.y)).r * 2.0 - 1.0;
@@ -640,14 +733,12 @@
           h += v;
           h *= 0.992;
 
-          // Diffuse luminous water trail
           float d1 = texture2D(uState, vUv + vec2(uTexel.x * 1.5, 0.0)).b;
           float d2 = texture2D(uState, vUv - vec2(uTexel.x * 1.5, 0.0)).b;
           float d3 = texture2D(uState, vUv + vec2(0.0, uTexel.y * 1.5)).b;
           float d4 = texture2D(uState, vUv - vec2(0.0, uTexel.y * 1.5)).b;
           dye = mix(dye, (d1 + d2 + d3 + d4) * 0.25, 0.25) * 0.985;
 
-          // Cursor water wake injection
           if (uSpeed > 0.001) {
             float d = segDist(vUv, uPrevMouse, uMouse);
             float rippleDrop = exp(-d * d * 750.0) * uSpeed * 0.55;
@@ -665,7 +756,6 @@
         }
       `;
 
-      // Render Shader: Refracts Animated Aurora Through Water Ripples + Fluted Ribbed Glass
       const renderFsSource = `
         precision highp float;
         varying vec2 vUv;
@@ -675,7 +765,6 @@
         uniform float uAspect;
 
         void main() {
-          // Compute water surface slope (normal) from wave heightfield + wake
           float hL = texture2D(uState, vUv - vec2(uTexel.x, 0.0)).r;
           float hR = texture2D(uState, vUv + vec2(uTexel.x, 0.0)).r;
           float hD = texture2D(uState, vUv - vec2(0.0, uTexel.y)).r;
@@ -684,17 +773,14 @@
 
           vec2 waterNormal = vec2(hL - hR, hD - hU) * 3.8;
 
-          // Vertical fluted / ribbed glass refraction (matching Netlify Drop aesthetic)
           float ribFreq = 58.0 * uAspect;
           float ribWave = sin(vUv.x * ribFreq);
           float ribNormal = cos(vUv.x * ribFreq);
 
-          // Combined UV distortion from cursor water waves + fluted glass
           vec2 uv = vUv;
           uv.x += ribWave * 0.011 + waterNormal.x * 0.095;
           uv.y += waterNormal.y * 0.095 + sin(vUv.x * ribFreq * 0.5 + uTime * 0.4) * 0.002;
 
-          // Flowing Teal / Cyan / Deep Ocean Aurora Waves
           float t = uTime * 0.28;
           vec2 p = (uv - 0.5) * vec2(uAspect, 1.0);
 
@@ -711,15 +797,12 @@
           vec3 color = mix(colObsidian, colDeepBlue, band1 * 0.85);
           color = mix(color, colTeal, band2 * 0.68);
 
-          // Cursor water wake illuminates the fluid underneath
           float liquidHighlight = smoothstep(0.02, 0.85, dye + length(waterNormal) * 1.6);
           color += colCyanGlow * liquidHighlight * 0.42;
 
-          // Specular caustic glint on water ripples & fluted glass ridges
           float rippleSpec = pow(max(0.0, dot(normalize(vec3(waterNormal * 4.0 + vec2(ribNormal * 0.25, 0.0), 1.0)), normalize(vec3(0.3, 0.5, 1.0)))), 14.0);
           color += vec3(0.45, 0.95, 0.92) * rippleSpec * (0.14 + liquidHighlight * 0.45);
 
-          // Subtle vertical ribbed glass shading
           color *= 0.82 + 0.24 * (0.5 + 0.5 * ribNormal);
 
           gl_FragColor = vec4(color, 1.0);
@@ -756,7 +839,6 @@
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-        // Initialize neutral height (128) and velocity (128), zero dye (0)
         const initData = new Uint8Array(w * h * 4);
         for (let i = 0; i < w * h * 4; i += 4) {
           initData[i] = 128;
@@ -772,18 +854,23 @@
         return { tex, fb, w, h };
       }
 
-      let simW = 384;
-      let simH = 216;
+      let simW = 360;
+      let simH = 240;
       let fboA = createFBO(simW, simH);
       let fboB = createFBO(simW, simH);
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
         const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
-        simW = Math.max(256, Math.min(512, Math.floor(360 * Math.max(aspect, 1))));
-        simH = Math.max(256, Math.min(512, Math.floor(simW / aspect)));
+        if (aspect >= 1) {
+          simW = Math.min(480, Math.max(240, Math.floor(360 * aspect)));
+          simH = Math.max(160, Math.floor(simW / aspect));
+        } else {
+          simH = Math.min(480, Math.max(240, Math.floor(360 / aspect)));
+          simW = Math.max(160, Math.floor(simH * aspect));
+        }
         fboA = createFBO(simW, simH);
         fboB = createFBO(simW, simH);
       }
@@ -797,7 +884,6 @@
         const elapsed = (now - startTime) * 0.001;
         const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
 
-        // 1. Step Water Ripple & Wake Simulation
         gl.useProgram(simProg);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fboB.fb);
         gl.viewport(0, 0, simW, simH);
@@ -818,17 +904,14 @@
 
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-        // Decay cursor impulse after injecting into the fluid
         mouse.speed *= 0.65;
         mouse.prevX = mouse.x;
         mouse.prevY = mouse.y;
 
-        // Swap ping-pong buffers
         const temp = fboA;
         fboA = fboB;
         fboB = temp;
 
-        // 2. Render Fluted Glass + Refracted Fluid to Screen
         gl.useProgram(renderProg);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
