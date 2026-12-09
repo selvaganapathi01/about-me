@@ -7,18 +7,19 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --bg-dark: #07090e;
-      --glass-bg: rgba(255, 255, 255, 0.04);
-      --glass-border: rgba(255, 255, 255, 0.12);
+      --bg-dark: #03070c;
+      --glass-bg: rgba(6, 15, 24, 0.45);
+      --glass-border: rgba(45, 212, 191, 0.18);
       --glass-shine: rgba(255, 255, 255, 0.15);
-      --text-main: #f5f5f7;
-      --text-sub: #86868b;
-      --accent-blue: #548cff;
+      --text-main: #f5f7fa;
+      --text-sub: #94a3b8;
+      --accent-teal: #2dd4bf;
+      --accent-blue: #38bdf8;
       --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
       --mouse-x: 50%;
       --mouse-y: 50%;
@@ -44,44 +45,81 @@
       position: relative;
     }
 
-    /* Ambient Liquid Orbs */
-    .ambient-blur {
+    /* Animated Ribbed Glass & Aurora Backdrop (Matching Netlify Drop Aesthetic) */
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #02050a;
+    }
+
+    .aurora-ribbon {
+      position: absolute;
+      width: 140%;
+      height: 140%;
+      top: -20%;
+      left: -20%;
+      background: 
+        radial-gradient(ellipse at 25% 40%, rgba(20, 184, 166, 0.55) 0%, transparent 45%),
+        radial-gradient(ellipse at 70% 60%, rgba(14, 165, 233, 0.45) 0%, transparent 50%),
+        radial-gradient(ellipse at 45% 80%, rgba(6, 78, 59, 0.65) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(56, 189, 248, 0.35) 0%, transparent 45%);
+      filter: blur(55px);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    .aurora-ribbon-2 {
+      position: absolute;
+      width: 130%;
+      height: 130%;
+      top: -15%;
+      left: -15%;
+      background: 
+        radial-gradient(circle at 60% 35%, rgba(45, 212, 191, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 30% 70%, rgba(2, 132, 199, 0.45) 0%, transparent 45%);
+      filter: blur(65px);
+      mix-blend-mode: screen;
+      animation: auroraDriftReverse 18s ease-in-out infinite alternate;
+    }
+
+    /* Vertical Fluted / Ribbed Glass Overlay */
+    .ribbed-glass-overlay {
       position: fixed;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
       pointer-events: none;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.08) 8px,
+        rgba(0, 0, 0, 0.45) 18px,
+        rgba(0, 0, 0, 0.65) 28px,
+        rgba(255, 255, 255, 0.02) 36px
+      );
+      backdrop-filter: blur(18px) contrast(125%);
+      -webkit-backdrop-filter: blur(18px) contrast(125%);
     }
 
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(140px);
-      mix-blend-mode: screen;
-      opacity: 0.35;
-      animation: float 20s infinite alternate var(--apple-ease);
+    /* Subtle Vignette */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 35%, rgba(2, 5, 10, 0.85) 100%);
     }
 
-    .orb-1 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(84, 140, 255, 0.6) 0%, transparent 80%);
-      top: -10%;
-      left: 15%;
+    @keyframes auroraDrift {
+      0% { transform: translate(-4%, -3%) rotate(-4deg) scale(1); }
+      50% { transform: translate(3%, 4%) rotate(2deg) scale(1.08); }
+      100% { transform: translate(-2%, 5%) rotate(5deg) scale(1.03); }
     }
 
-    .orb-2 {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 80%);
-      bottom: -15%;
-      right: 10%;
-      animation-delay: -5s;
-    }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(80px, 40px) scale(1.15); }
+    @keyframes auroraDriftReverse {
+      0% { transform: translate(4%, 3%) rotate(3deg) scale(1.05); }
+      100% { transform: translate(-5%, -4%) rotate(-4deg) scale(0.96); }
     }
 
     /* The Master Glass Vessel */
@@ -90,16 +128,16 @@
       z-index: 10;
       width: 100%;
       max-width: 1200px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
-      backdrop-filter: blur(40px) saturate(220%);
-      -webkit-backdrop-filter: blur(40px) saturate(220%);
+      background: linear-gradient(135deg, rgba(10, 22, 34, 0.55), rgba(4, 10, 18, 0.65));
+      backdrop-filter: blur(36px) saturate(180%);
+      -webkit-backdrop-filter: blur(36px) saturate(180%);
       border-radius: 2.5rem;
       border: 1px solid var(--glass-border);
       padding: 3.5rem;
       box-shadow: 
-        0 40px 100px rgba(0, 0, 0, 0.6),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2),
-        inset 0 20px 40px rgba(255, 255, 255, 0.02);
+        0 40px 100px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        inset 0 0 40px rgba(45, 212, 191, 0.04);
       transition: transform 0.5s var(--apple-ease), box-shadow 0.5s var(--apple-ease);
       transform-style: preserve-3d;
       will-change: transform;
@@ -111,7 +149,7 @@
       position: absolute;
       inset: 0;
       border-radius: 2.5rem;
-      background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.08), transparent 40%);
+      background: radial-gradient(750px circle at var(--mouse-x) var(--mouse-y), rgba(45, 212, 191, 0.11), transparent 45%);
       z-index: 1;
       pointer-events: none;
     }
@@ -130,7 +168,7 @@
       font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -1px;
-      background: linear-gradient(to right, #ffffff, #a3b8cc);
+      background: linear-gradient(to right, #ffffff, #5eead4);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -138,10 +176,10 @@
     .nav-links {
       display: flex;
       gap: 0.5rem;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.35);
       padding: 0.4rem;
       border-radius: 2rem;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-links a {
@@ -159,16 +197,16 @@
 
     .nav-links a:hover {
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      background: rgba(45, 212, 191, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     /* Hero Layout */
     .hero-section {
       display: grid;
-      grid-template-columns: 1fr 300px;
+      grid-template-columns: 1fr;
       align-items: center;
-      gap: 4rem;
+      gap: 3rem;
       margin-bottom: 5rem;
       position: relative;
       z-index: 5;
@@ -179,7 +217,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: var(--accent-blue);
+      color: var(--accent-teal);
       margin-bottom: 1rem;
     }
 
@@ -188,7 +226,7 @@
       font-weight: 700;
       line-height: 1.05;
       letter-spacing: -2px;
-      background: linear-gradient(to bottom, #ffffff 40%, #cbd5e1 100%);
+      background: linear-gradient(to bottom, #ffffff 45%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 1.5rem;
@@ -198,21 +236,25 @@
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.22);
       border-radius: 2rem;
       padding: 0.5rem 1.5rem;
       font-weight: 500;
       font-size: 1rem;
       color: #e2e8f0;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .title-badge i {
+      color: var(--accent-teal);
     }
 
     .bio {
       font-size: 1.15rem;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text-sub);
-      max-width: 580px;
+      max-width: 640px;
       margin: 2rem 0 2.5rem;
     }
 
@@ -239,55 +281,26 @@
 
     .btn-primary {
       background: #ffffff;
-      color: #000000;
+      color: #03070c;
     }
 
     .btn-primary:hover {
-      background: #f5f5f7;
+      background: #e2f8f5;
       transform: translateY(-2px);
-      box-shadow: 0 15px 30px rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 30px rgba(45, 212, 191, 0.22);
     }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: var(--text-main);
       backdrop-filter: blur(10px);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(45, 212, 191, 0.12);
+      border-color: rgba(45, 212, 191, 0.35);
       transform: translateY(-2px);
-    }
-
-    .avatar-lens {
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 80%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 
-        0 30px 60px rgba(0, 0, 0, 0.4),
-        inset 0 10px 30px rgba(255, 255, 255, 0.15),
-        inset -10px -10px 30px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .avatar-lens img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.95;
-      transition: transform 0.5s var(--apple-ease);
-    }
-
-    .avatar-lens:hover img {
-      transform: scale(1.05);
     }
 
     /* Section Titles */
@@ -299,6 +312,12 @@
       display: flex;
       align-items: center;
       gap: 0.7rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .section-title i {
+      color: var(--accent-teal);
     }
 
     /* Grid & Project Glass Cards */
@@ -312,7 +331,7 @@
     }
 
     .project-card {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 1.8rem;
       padding: 2.2rem 2rem;
@@ -327,18 +346,18 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.08) 0%, transparent 55%);
       opacity: 0;
       transition: opacity 0.5s var(--apple-ease);
     }
 
     .project-card:hover {
       background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(45, 212, 191, 0.3);
       transform: translateY(-6px) scale(1.01);
       box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 20px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .project-card:hover::before {
@@ -348,7 +367,7 @@
     .project-icon {
       font-size: 2rem;
       margin-bottom: 1.5rem;
-      color: var(--accent-blue);
+      color: var(--accent-teal);
       display: inline-block;
     }
 
@@ -366,11 +385,20 @@
     }
 
     /* Education Segment */
+    .edu-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.5rem;
+      padding: 1.5rem 2rem;
+      position: relative;
+      z-index: 5;
+    }
+
     .edu-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 1.5rem 0;
+      padding: 1rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
@@ -390,9 +418,10 @@
     }
 
     .edu-grade {
-      background: rgba(84, 140, 255, 0.1);
-      color: var(--accent-blue);
-      padding: 0.3rem 0.8rem;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      color: var(--accent-teal);
+      padding: 0.35rem 0.9rem;
       border-radius: 1rem;
       font-size: 0.85rem;
       font-weight: 600;
@@ -410,7 +439,7 @@
 
     .skill-tag {
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 2rem;
       padding: 0.6rem 1.5rem;
       font-size: 0.9rem;
@@ -420,8 +449,8 @@
     }
 
     .skill-tag:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.35);
       color: #fff;
     }
 
@@ -433,7 +462,7 @@
       flex-wrap: wrap;
       gap: 1.5rem;
       padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-sub);
       font-size: 0.9rem;
       position: relative;
@@ -443,11 +472,8 @@
     /* Ultra Responsive Adaptations */
     @media (max-width: 968px) {
       .hero-section {
-        grid-template-columns: 1fr;
-        gap: 3rem;
         text-align: center;
       }
-      
       .bio {
         margin-left: auto;
         margin-right: auto;
@@ -485,10 +511,13 @@
 </head>
 <body>
 
-  <div class="ambient-blur">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+  <!-- Animated Teal/Blue Aurora + Vertical Fluted Glass Backdrop -->
+  <div class="aurora-backdrop">
+    <div class="aurora-ribbon"></div>
+    <div class="aurora-ribbon-2"></div>
   </div>
+  <div class="ribbed-glass-overlay"></div>
+  <div class="vignette-overlay"></div>
 
   <div class="glass-master">
     
@@ -516,11 +545,13 @@
           <a href="Selvaganapathi S.pdf" target="_blank" download class="btn btn-secondary"><i class="fas fa-download"></i> Download Resume</a>
         </div>
       </div>
-    </div> <div style="margin-bottom: 5rem;">
+    </div>
+
+    <div style="margin-bottom: 5rem;">
       <h2 class="section-title">
         <i class="fa-solid fa-graduation-cap"></i> Educational Matrix
       </h2>
-      <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05); border-radius: 1.5rem; padding: 1.5rem 2rem;">
+      <div class="edu-box">
         <div class="edu-row">
           <div>
             <div class="edu-inst">Rajiv Gandhi College of Engineering and Technology (2025-2026)</div>
@@ -572,7 +603,7 @@
 
     <div class="footer-glass">
       <span>© 2026 Selvaganapathi S.</span>
-      <span class="fas fa-location-dot"> Puducherry, India</span>
+      <span><i class="fas fa-location-dot" style="color: var(--accent-teal); margin-right: 0.4rem;"></i>Puducherry, India</span>
     </div>
   </div>
 
@@ -581,10 +612,8 @@
       const glassFrame = document.querySelector('.glass-master');
       if (!glassFrame) return;
 
-      // Track mouse globally inside the interactive pane safely
       window.addEventListener('mousemove', (e) => {
         const frameRect = glassFrame.getBoundingClientRect();
-        
         const localX = e.clientX - frameRect.left;
         const localY = e.clientY - frameRect.top;
 
