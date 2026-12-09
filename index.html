@@ -16,11 +16,11 @@
       --glass-border: rgba(255, 255, 255, 0.18);
       --text-main: #ffffff;
       --text-sub: #cbd5e1;
-      --accent-primary: #ff6ec7;
-      --accent-secondary: #ffd166;
-      --accent-glow: rgba(255, 110, 199, 0.45);
-      --name-color: #fff4fb;
-      --name-shadow: 0 0 28px rgba(255, 110, 199, 0.7), 0 4px 18px rgba(0, 0, 0, 0.75);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #2dd4bf;
+      --accent-glow: rgba(56, 189, 248, 0.45);
+      --name-color: #f0f9ff;
+      --name-shadow: 0 0 28px rgba(56, 189, 248, 0.7), 0 4px 18px rgba(0, 0, 0, 0.75);
       --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
       --mouse-x: 50%;
       --mouse-y: 50%;
@@ -106,7 +106,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: clamp(1.75rem, 4vw, 3rem);
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
       position: relative;
       z-index: 5;
       flex-wrap: wrap;
@@ -154,80 +154,6 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    /* World Countries & Colorful Seasons Dynamic Theme Bar */
-    .season-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      background: rgba(0, 0, 0, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 1.5rem;
-      padding: 0.65rem 0.95rem;
-      margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
-      position: relative;
-      z-index: 5;
-    }
-
-    .season-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-
-    .season-label i {
-      color: var(--accent-secondary);
-      transition: color 0.6s ease;
-    }
-
-    .season-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .season-pill {
-      appearance: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-sub);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.42rem 0.85rem;
-      border-radius: 1.25rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.3s var(--apple-ease);
-    }
-
-    .season-pill:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
-      transform: translateY(-1px);
-    }
-
-    .season-pill.active {
-      color: #050811;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      border-color: transparent;
-      box-shadow: 0 4px 18px var(--accent-glow);
-    }
-
-    .season-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
     /* Hero Layout */
     .hero-section {
       display: grid;
@@ -250,7 +176,7 @@
       transition: color 0.6s ease;
     }
 
-    /* Guaranteed vibrant bright text on ALL mobile & desktop browsers (no background-clip:text or transparent fill) */
+    /* Solid high-luminance vibrant text across mobile & desktop browsers */
     .name {
       font-size: clamp(2.15rem, 8.5vw, 4.6rem);
       font-weight: 800;
@@ -517,11 +443,6 @@
         justify-content: center;
         padding: 0.55rem 0.4rem;
       }
-      .season-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        border-radius: 1.15rem;
-      }
       .cta-group {
         flex-direction: column;
         width: 100%;
@@ -551,15 +472,6 @@
         <a href="https://www.linkedin.com/in/selvaganapathi01" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
       </div>
     </nav>
-
-    <!-- Dynamic World Countries & Colorful Seasons Switcher -->
-    <div class="season-bar" aria-label="World country and colorful season themes">
-      <div class="season-label">
-        <i class="fa-solid fa-earth-asia"></i>
-        <span id="season-status">Japan · Sakura Spring</span>
-      </div>
-      <div class="season-controls" id="season-pills"></div>
-    </div>
 
     <div class="hero-section">
       <div class="hero-text">
@@ -642,15 +554,11 @@
     document.addEventListener('DOMContentLoaded', () => {
       const glassFrame = document.querySelector('.glass-master');
       const canvas = document.getElementById('liquid-canvas');
-      const pillsContainer = document.getElementById('season-pills');
-      const seasonStatus = document.getElementById('season-status');
       const rootStyle = document.documentElement.style;
 
-      // Colorful World Countries & Seasons Themes
-      const WORLD_SEASONS = [
-        {
-          id: 'japan-spring',
-          label: 'Japan · Sakura Spring',
+      // Seasonal & Weather Theme Presets (no manual UI controls)
+      const THEMES = {
+        springBloom: {
           primary: '#ff6ec7',
           secondary: '#ffd6e7',
           nameColor: '#fff5fb',
@@ -661,35 +569,29 @@
           c3: [0.82, 0.24, 0.54],
           cGlow: [1.0, 0.60, 0.84]
         },
-        {
-          id: 'india-holi',
-          label: 'India · Festival Colors',
-          primary: '#ff9f1c',
-          secondary: '#ff4d8d',
-          nameColor: '#fff9ec',
-          glow: 'rgba(255, 159, 28, 0.5)',
-          nameShadow: '0 0 28px rgba(255, 77, 141, 0.7), 0 4px 18px rgba(0, 0, 0, 0.75)',
-          c1: [0.07, 0.02, 0.06],
-          c2: [0.46, 0.08, 0.28],
-          c3: [0.88, 0.38, 0.08],
-          cGlow: [1.0, 0.75, 0.24]
+        summerSun: {
+          primary: '#facc15',
+          secondary: '#fb923c',
+          nameColor: '#fffbeb',
+          glow: 'rgba(250, 204, 21, 0.48)',
+          nameShadow: '0 0 28px rgba(251, 146, 60, 0.75), 0 4px 18px rgba(0, 0, 0, 0.75)',
+          c1: [0.07, 0.03, 0.01],
+          c2: [0.42, 0.16, 0.03],
+          c3: [0.85, 0.46, 0.06],
+          cGlow: [1.0, 0.82, 0.22]
         },
-        {
-          id: 'brazil-summer',
-          label: 'Brazil · Tropical Summer',
-          primary: '#10b981',
-          secondary: '#facc15',
-          nameColor: '#f2fff6',
-          glow: 'rgba(16, 185, 129, 0.5)',
-          nameShadow: '0 0 28px rgba(250, 204, 21, 0.65), 0 4px 18px rgba(0, 0, 0, 0.75)',
-          c1: [0.01, 0.06, 0.05],
-          c2: [0.03, 0.36, 0.25],
-          c3: [0.14, 0.72, 0.38],
-          cGlow: [0.98, 0.84, 0.16]
+        monsoonRain: {
+          primary: '#38bdf8',
+          secondary: '#2dd4bf',
+          nameColor: '#f0f9ff',
+          glow: 'rgba(56, 189, 248, 0.5)',
+          nameShadow: '0 0 28px rgba(45, 212, 191, 0.75), 0 4px 18px rgba(0, 0, 0, 0.75)',
+          c1: [0.01, 0.04, 0.08],
+          c2: [0.02, 0.22, 0.38],
+          c3: [0.06, 0.56, 0.54],
+          cGlow: [0.24, 0.88, 0.95]
         },
-        {
-          id: 'canada-autumn',
-          label: 'Canada · Maple Autumn',
+        autumnHarvest: {
           primary: '#f97316',
           secondary: '#fde047',
           nameColor: '#fff7ed',
@@ -700,84 +602,91 @@
           c3: [0.86, 0.34, 0.06],
           cGlow: [1.0, 0.78, 0.20]
         },
-        {
-          id: 'iceland-winter',
-          label: 'Iceland · Polar Aurora',
-          primary: '#2dd4bf',
-          secondary: '#38bdf8',
-          nameColor: '#f0fdfa',
-          glow: 'rgba(45, 212, 191, 0.5)',
-          nameShadow: '0 0 28px rgba(45, 212, 191, 0.75), 0 4px 18px rgba(0, 0, 0, 0.75)',
-          c1: [0.01, 0.03, 0.06],
-          c2: [0.02, 0.20, 0.38],
-          c3: [0.06, 0.58, 0.54],
-          cGlow: [0.22, 0.92, 0.85]
-        },
-        {
-          id: 'netherlands-tulip',
-          label: 'Netherlands · Tulip Bloom',
-          primary: '#a855f7',
-          secondary: '#fb7185',
-          nameColor: '#faf5ff',
-          glow: 'rgba(168, 85, 247, 0.5)',
-          nameShadow: '0 0 28px rgba(168, 85, 247, 0.75), 0 4px 18px rgba(0, 0, 0, 0.75)',
-          c1: [0.05, 0.01, 0.09],
-          c2: [0.28, 0.07, 0.48],
-          c3: [0.74, 0.20, 0.46],
-          cGlow: [0.88, 0.52, 1.0]
+        winterFrost: {
+          primary: '#67e8f9',
+          secondary: '#a78bfa',
+          nameColor: '#f5f3ff',
+          glow: 'rgba(103, 232, 249, 0.5)',
+          nameShadow: '0 0 28px rgba(167, 139, 250, 0.75), 0 4px 18px rgba(0, 0, 0, 0.75)',
+          c1: [0.02, 0.02, 0.07],
+          c2: [0.12, 0.14, 0.38],
+          c3: [0.22, 0.52, 0.68],
+          cGlow: [0.65, 0.92, 1.0]
         }
-      ];
-
-      let currentIndex = 0;
-      let autoCycle = true;
-
-      // Live shader color vectors (smoothly interpolated every frame)
-      const activeColors = {
-        c1: [...WORLD_SEASONS[0].c1],
-        c2: [...WORLD_SEASONS[0].c2],
-        c3: [...WORLD_SEASONS[0].c3],
-        cGlow: [...WORLD_SEASONS[0].cGlow]
       };
-      let targetSeason = WORLD_SEASONS[0];
 
-      function applySeason(index, userClicked = false) {
-        currentIndex = index;
-        targetSeason = WORLD_SEASONS[index];
-        if (userClicked) autoCycle = false;
-
-        rootStyle.setProperty('--accent-primary', targetSeason.primary);
-        rootStyle.setProperty('--accent-secondary', targetSeason.secondary);
-        rootStyle.setProperty('--name-color', targetSeason.nameColor);
-        rootStyle.setProperty('--accent-glow', targetSeason.glow);
-        rootStyle.setProperty('--name-shadow', targetSeason.nameShadow);
-
-        if (seasonStatus) {
-          seasonStatus.textContent = targetSeason.label;
-        }
-
-        document.querySelectorAll('.season-pill').forEach((btn, i) => {
-          btn.classList.toggle('active', i === index);
-        });
+      function getSeasonThemeForDate(date) {
+        const month = date.getMonth() + 1; // 1..12
+        if (month >= 3 && month <= 5) return THEMES.springBloom;
+        if (month >= 6 && month <= 9) return THEMES.monsoonRain;
+        if (month >= 10 && month <= 11) return THEMES.autumnHarvest;
+        return THEMES.winterFrost;
       }
 
-      // Build interactive country/season buttons
-      WORLD_SEASONS.forEach((season, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'season-pill' + (idx === 0 ? ' active' : '');
-        btn.innerHTML = `<span class="season-dot" style="background: linear-gradient(135deg, ${season.primary}, ${season.secondary});"></span>${season.label}`;
-        btn.addEventListener('click', () => applySeason(idx, true));
-        pillsContainer.appendChild(btn);
-      });
-
-      applySeason(0, false);
-
-      // Automatically transition through world country seasons every 9 seconds until a user picks one
-      setInterval(() => {
-        if (autoCycle) {
-          applySeason((currentIndex + 1) % WORLD_SEASONS.length, false);
+      function mapWeatherCodeToTheme(code, fallbackDate) {
+        if (typeof code !== 'number') return getSeasonThemeForDate(fallbackDate);
+        // Rain, drizzle, or thunderstorm -> monsoonRain
+        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) {
+          return THEMES.monsoonRain;
         }
-      }, 9000);
+        // Snow -> winterFrost
+        if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) {
+          return THEMES.winterFrost;
+        }
+        // Clear / mainly clear sky -> warm/seasonal sun
+        if (code === 0 || code === 1) {
+          const month = fallbackDate.getMonth() + 1;
+          return (month >= 4 && month <= 6) ? THEMES.summerSun : getSeasonThemeForDate(fallbackDate);
+        }
+        return getSeasonThemeForDate(fallbackDate);
+      }
+
+      let targetTheme = getSeasonThemeForDate(new Date());
+      const activeColors = {
+        c1: [...targetTheme.c1],
+        c2: [...targetTheme.c2],
+        c3: [...targetTheme.c3],
+        cGlow: [...targetTheme.cGlow]
+      };
+
+      function applyTheme(theme) {
+        targetTheme = theme;
+        rootStyle.setProperty('--accent-primary', theme.primary);
+        rootStyle.setProperty('--accent-secondary', theme.secondary);
+        rootStyle.setProperty('--name-color', theme.nameColor);
+        rootStyle.setProperty('--accent-glow', theme.glow);
+        rootStyle.setProperty('--name-shadow', theme.nameShadow);
+      }
+
+      async function refreshAutomaticTheme() {
+        const now = new Date();
+        let nextTheme = getSeasonThemeForDate(now);
+
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          // Puducherry default coordinates with automatic live weather check
+          const res = await fetch(
+            'https://api.open-meteo.com/v1/forecast?latitude=11.9416&longitude=79.8083&current=weather_code',
+            { signal: controller.signal }
+          );
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            const code = data && data.current ? data.current.weather_code : undefined;
+            nextTheme = mapWeatherCodeToTheme(code, now);
+          }
+        } catch (_) {
+          // Offline / blocked network safely falls back to date-based seasonal theme
+        }
+
+        applyTheme(nextTheme);
+      }
+
+      applyTheme(targetTheme);
+      refreshAutomaticTheme();
+      // Automatically re-check date & weather every 30 minutes
+      setInterval(refreshAutomaticTheme, 30 * 60 * 1000);
 
       // Pointer tracking for water ripples + glass specular highlight
       const mouse = {
@@ -1029,11 +938,10 @@
         const elapsed = (now - startTime) * 0.001;
         const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
 
-        // Smoothly morph water & aurora colors toward active country season
-        lerpVec3(activeColors.c1, targetSeason.c1, 0.04);
-        lerpVec3(activeColors.c2, targetSeason.c2, 0.04);
-        lerpVec3(activeColors.c3, targetSeason.c3, 0.04);
-        lerpVec3(activeColors.cGlow, targetSeason.cGlow, 0.04);
+        lerpVec3(activeColors.c1, targetTheme.c1, 0.04);
+        lerpVec3(activeColors.c2, targetTheme.c2, 0.04);
+        lerpVec3(activeColors.c3, targetTheme.c3, 0.04);
+        lerpVec3(activeColors.cGlow, targetTheme.cGlow, 0.04);
 
         gl.useProgram(simProg);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fboB.fb);
